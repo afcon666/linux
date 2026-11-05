@@ -386,7 +386,7 @@ void futex_do_wait(struct futex_q *q, struct hrtimer_sleeper *timeout)
 		 * flagged for rescheduling. Only call schedule if there
 		 * is no timeout, or if it has yet to expire.
 		 */
-	if (!timeout || hrtimer_sleeper_task_get(timeout))
+		if (!timeout || hrtimer_sleeper_task_get(timeout))
 #ifdef CONFIG_SCHED_BORE
 		{
 			current->bore.futex_waiting = true;
